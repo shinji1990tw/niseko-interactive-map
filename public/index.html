@@ -56,6 +56,7 @@ dt{color:var(--muted);font-size:.77rem}dd{margin:3px 0 0;font-weight:650;font-va
 .map-zoom{display:flex;justify-content:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line);background:#132333}
 .map-zoom button{min-width:48px;height:44px;padding:0;font-size:1.55rem;line-height:1;color:#122538;background:#a8e9f8;border:1px solid #d0f7ff;font-weight:760}
 .map-zoom button:hover:not(:disabled){background:#d0f7ff}
+.map-note{margin:0;padding:0 12px 12px;text-align:center;color:var(--muted);font-size:.82rem;background:#132333}
 .map-media{position:relative;margin-inline:auto;isolation:isolate}
 .hotspot{position:absolute;transform:translate(-50%,-50%);padding:0 .28em;min-height:15px;color:#fff;background:var(--badge);border:1px solid #fff;border-radius:5px;box-shadow:0 0 0 1px #152535,0 2px 5px #142235d9;font-size:clamp(8px,1.05vw,11px);font-weight:900;line-height:1.2}
 .hotspot[data-color=green]{--badge:#11633d;--selected:#bdf4ce;--selected-text:#103d26}
@@ -118,7 +119,6 @@ footer{color:var(--muted);font-size:.77rem;padding-top:15px;padding-bottom:25px}
     </section>
   </div>
   <section class="panel surface" id="map" aria-label="互動地圖">
-    <p class="hint"><span id="map-hint"></span></p>
     <div class="map-controls" id="map-controls" hidden>
       <label for="map-filter">顯示</label>
       <select id="map-filter">
@@ -129,12 +129,12 @@ footer{color:var(--muted);font-size:.77rem;padding-top:15px;padding-bottom:25px}
         <option value="Hanazono">Hanazono</option>
         <option value="live">只看 LIVE</option>
       </select>
-      <span>標記太近時改用小圖示，放大後會顯示代號。</span>
     </div>
     <div class="map-viewport" id="map-viewport"><div class="map-media" id="map-media"><img id="map-image" alt=""><div id="hotspots"></div><div id="live-markers"></div></div></div>
     <div class="map-zoom" role="group" aria-label="地圖縮放">
       <button type="button" id="zoom-out" aria-label="縮小地圖">−</button><button type="button" id="zoom-in" aria-label="放大地圖">＋</button>
     </div>
+    <p class="map-note">標記太近時改用小圖示，放大後會顯示代號。</p>
   </section>
   <section class="panel surface" id="live-panel" aria-labelledby="live-title" hidden>
     <div class="toolbar">
@@ -437,7 +437,6 @@ function renderMap(){
   el('pov').hidden=!detail||!ui.showPov||Boolean(selectedLive);
   el('compare').hidden=!detail;
   pressed(el('detail-map'),detail);pressed(el('full-map'),!detail);
-  el('map-hint').textContent='綠、紅、黑標記對應官方雪道難度，點選查看第一人稱。亮藍色 LIVE 標記會在新分頁開啟官方 YouTube 直播。A Annupuri · V Niseko Village · G Grand Hirafu · H Hanazono。各區依觀測點海拔由高到低編號。';
   el('overview').hidden=detail;
   el('map').hidden=!detail;
   el('zoom-out').hidden=!detail;el('zoom-in').hidden=!detail;
